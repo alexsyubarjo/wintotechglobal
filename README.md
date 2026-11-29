@@ -1,0 +1,25 @@
+# Website PT Wintotech Global Indonesia
+
+Website company profile statis (HTML, CSS, JavaScript tanpa dependensi) untuk bengkel machining PT Wintotech Global Indonesia, Cikarang Utara.
+
+## Menjalankan di lokal
+
+```bash
+python3 -m http.server 8765
+```
+
+Buka http://localhost:8765.
+
+## Struktur
+
+- `index.html`, `portofolio.html`, `legalitas.html`, `404.html`: halaman
+- `css/style.css`, `js/main.js`, `js/theme-init.js`: tampilan dan interaksi
+- `img/`: foto dan logo (WebP)
+- `robots.txt`, `sitemap.xml`, `.well-known/security.txt`: SEO dan kontak keamanan
+- `deploy/nginx-wintotech.conf`: config server dengan HTTPS dan header keamanan
+
+## Sebelum online
+
+- Ganti domain `wintotech.co.id` di semua halaman, sitemap, robots.txt, dan config nginx jika domain resmi berbeda.
+- Isi `FORM_ENDPOINT` di `js/main.js` saat backend form siap. Server wajib mengecek ulang jenis dan ukuran file upload.
+- Tambahkan domain Google ke Content-Security-Policy saat Google Analytics atau Google Ads dipasang.
