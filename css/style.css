@@ -442,13 +442,13 @@ dialog::backdrop { background: rgba(7, 13, 28, .8); }
   .js [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease), box-shadow .3s var(--ease); }
   .js [data-reveal].in { opacity: 1; transform: none; }
   .js .card.lift[data-reveal].in:hover, .js .partner[data-reveal].in:hover { transform: translateY(-4px); }
-  .js .hero-text > *, .js .page-hero .wrap > * { opacity: 0; transform: translateY(20px); animation: rise .8s var(--ease) forwards; }
-  .js .hero-text > :nth-child(2), .js .page-hero .wrap > :nth-child(2) { animation-delay: .12s; }
-  .js .hero-text > :nth-child(3), .js .page-hero .wrap > :nth-child(3) { animation-delay: .24s; }
-  .js .hero-text > :nth-child(4) { animation-delay: .36s; }
-  .js .hero-text > :nth-child(5) { animation-delay: .46s; }
+  .js .hero-text > *, .js .page-hero .wrap > * { opacity: 0; transform: translateY(20px); animation: rise .6s var(--ease) forwards; }
+  .js .hero-text > :nth-child(2), .js .page-hero .wrap > :nth-child(2) { animation-delay: .06s; }
+  .js .hero-text > :nth-child(3), .js .page-hero .wrap > :nth-child(3) { animation-delay: .12s; }
+  .js .hero-text > :nth-child(4) { animation-delay: .18s; }
+  .js .hero-text > :nth-child(5) { animation-delay: .24s; }
   .js .hero-text > :nth-child(2), .js .hero-text > :nth-child(3), .js .page-hero .wrap > * { opacity: 1; animation-name: rise-move; }
-  .js .hero-bg { animation: settle 1.8s var(--ease) both; will-change: transform; }
+  .js .hero-bg { animation: settle 1s var(--ease) both; }
 
   /* Arah masuk berbeda untuk dua kolom yang berdampingan: menegaskan keduanya satu pasangan */
   .js [data-reveal="left"] { transform: translateX(-36px); }
@@ -532,3 +532,10 @@ dialog::backdrop { background: rgba(7, 13, 28, .8); }
 /* Dipindah dari atribut style inline (CSP style-src tanpa unsafe-inline) */
 .link-light { color: #fff; }
 .hp-field { position: absolute; left: -9999px; }
+
+/* Performa HP: hero tanpa efek zoom, dan section di bawah layar baru dirender saat mendekat */
+@media (max-width: 900px) {
+  .js .hero-bg { animation: none; }
+  .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+main > section:not(.hero):not(.page-hero) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
