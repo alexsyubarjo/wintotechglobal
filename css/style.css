@@ -1,3 +1,6 @@
+/* Font cadangan berukuran mirip Poppins agar teks tidak melompat saat Poppins selesai dimuat */
+@font-face { font-family: "Poppins Fallback"; src: local("Arial"); size-adjust: 112.16%; ascent-override: 93.62%; descent-override: 31.21%; line-gap-override: 8.92%; }
+
 /* PT Wintotech Global Indonesia, prototipe v3
    Arah desain: atas permintaan pemilik, mengikuti bahasa visual situs acuan yang ia tunjuk
    (Poppins, biru tua + kuning, header gelap transparan, kartu putih membulat, label "--- judul ---").
@@ -43,7 +46,7 @@
   --shadow-card: 0 6px 24px rgba(15, 61, 140, .08);
   --shadow-hover: 0 14px 34px rgba(15, 61, 140, .16);
   --shadow-layer: 0 18px 50px rgba(11, 23, 54, .3);
-  --font: "Poppins", "Segoe UI", Arial, sans-serif;
+  --font: "Poppins", "Poppins Fallback", "Segoe UI", Arial, sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --header-h: 88px;
   color-scheme: light;
@@ -444,6 +447,7 @@ dialog::backdrop { background: rgba(7, 13, 28, .8); }
   .js .hero-text > :nth-child(3), .js .page-hero .wrap > :nth-child(3) { animation-delay: .24s; }
   .js .hero-text > :nth-child(4) { animation-delay: .36s; }
   .js .hero-text > :nth-child(5) { animation-delay: .46s; }
+  .js .hero-text > :nth-child(2), .js .hero-text > :nth-child(3), .js .page-hero .wrap > * { opacity: 1; animation-name: rise-move; }
   .js .hero-bg { animation: settle 1.8s var(--ease) both; will-change: transform; }
 
   /* Arah masuk berbeda untuk dua kolom yang berdampingan: menegaskan keduanya satu pasangan */
@@ -471,6 +475,7 @@ dialog::backdrop { background: rgba(7, 13, 28, .8); }
   .scroll-cue svg { animation: cue 1.4s 1.2s var(--ease) 3; }
 }
 @keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes rise-move { from { transform: translateY(20px); } to { transform: none; } }
 @keyframes settle { from { scale: 1.1; } to { scale: 1; } }
 @keyframes cue { 0%, 100% { transform: none; } 50% { transform: translateY(7px); } }
 
