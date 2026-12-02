@@ -20,6 +20,6 @@ Buka http://localhost:8765.
 
 ## Sebelum online
 
-- Ganti domain `wintotech.co.id` di semua halaman, sitemap, robots.txt, dan config nginx jika domain resmi berbeda.
+- Domain resmi: https://www.ptwintotechglobal.com (dihosting di Vercel). Config nginx di `deploy/` hanya dipakai jika pindah ke VPS.
 - Isi `FORM_ENDPOINT` di `js/main.js` saat backend form siap. Server wajib mengecek ulang jenis dan ukuran file upload.
 - Tambahkan domain Google ke Content-Security-Policy saat Google Analytics atau Google Ads dipasang.
